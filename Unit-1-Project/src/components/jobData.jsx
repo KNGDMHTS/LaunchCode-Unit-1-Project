@@ -6,25 +6,33 @@ let jobTemplate = {//Is this gonna get explicitly called anywhere? Don't know, b
     applicants: []
 }
 
-let jobs = [];
+let jobs = [
+    {
+        id:0, 
+        jobName:"Delivery Driver", 
+        employer:"Strife Delivery Service",
+        requirements:["Able to lift heavy loads", "Provide own transportation for use in deliveries"],
+        applicants: ["Yuffie Kisaragi"]
+    }
+];
 
-let nextJobID = 0;
+/** 
+let nextJobID = 1;
 
 function getNextJobID() {//Job IDs should be unique, so get a new one whenever a job gets created.
     return nextJobID++;
 }
+*/
 
-function createSampleData() {//Call when loading the page for the first time, and only once
-    let firstJob = jobTemplate;
-    firstJob.id = getNextJobID();
-    firstJob.employer = "Strife Delivery Service"
-    firstJob.jobName = "Delivery Driver"
-    firstJob.requirements = ["Able to lift heavy loads", "Provide own transportation for use in deliveries"];
-    firstJob.applicants = ["Yuffie Kisaragi"];
+function DisplayJobs() {
 
-    //let secondJob = jobTemplate;
-
-    jobs.append(firstJob);
+    return (
+    <>
+        <ul>
+                {jobs.map((job) => <li key={job.ID}> {job.jobName} wanted by {job.employer}</li>)}
+        </ul>
+    </>
+    )
 }
 
-export default { jobs };
+export default DisplayJobs ;
