@@ -1,0 +1,24 @@
+
+
+.jobGrid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    justify-content: space-evenly;
+}
+
+    .jobGrid > * {
+        border-color: red;
+        border-style: dotted;
+    }
+
+        .jobGrid > * > div {
+            border-color: red;
+            border-style: dotted;
+        }
+
+
+@media (max-width: 425px) {
+    .jobGrid {
+        grid-template-columns: 1fr; /*Stop flexing for small screens*/
+    }
+}
