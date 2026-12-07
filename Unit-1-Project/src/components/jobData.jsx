@@ -1,8 +1,10 @@
+import "./jobData.css"
+
 let jobTemplate = {//Is this gonna get explicitly called anywhere? Don't know, but it helps ME.
-    id: null,
-    jobName: null,
-    employer: null,
-    requirements: [null, null, null, null, null],
+    id:null,
+    jobName:null,
+    employer:null,
+    requirements:[],
     applicants: []
 }
 
@@ -13,24 +15,49 @@ let jobs = [
         employer:"Strife Delivery Service",
         requirements:["Able to lift heavy loads", "Provide own transportation for use in deliveries"],
         applicants: ["Yuffie Kisaragi"]
+    },
+    {
+        id:1,
+        jobName: "Magitek Engineer",
+        employer: "Garlond Ironworks",
+        requirements: ["Basic understanding of atheric principles"],
+        applicants: []
+    },
+    {
+        id: 2,
+        jobName: "Apprentice Weaver",
+        employer: "Sunsilk Tapestries",
+        requirements: [],
+        applicants: []
+    },
+    {
+        id:3,
+        jobName: "Apprentice Botanist",
+        employer: "Botanist's Guild of Gridania",
+        requirements: ["Willingness to be a caretaker of nature"],
+        applicants: []
+    },
+    {
+        id:4,
+        jobName: "Tomestone Accountant",
+        employer: "Rowena's House of Splendors",
+        requirements: ["Basic literacy and aritmetic skills"],
+        applicants: []
     }
 ];
-
-/** 
-let nextJobID = 1;
-
-function getNextJobID() {//Job IDs should be unique, so get a new one whenever a job gets created.
-    return nextJobID++;
-}
-*/
 
 function DisplayJobs() {
 
     return (
     <>
-        <ul>
-                {jobs.map((job) => <li key={job.ID}> {job.jobName} wanted by {job.employer}</li>)}
-        </ul>
+        <div className="jobGrid">
+                {jobs.map((job) =>
+                <div key={job.id}> 
+                    <div>{job.jobName}</div>
+                    <div>{job.employer}</div>
+                    {job.requirements.map((req) => <p key={job.requirements.keys()}> {req}</p>)}
+                </div>)}
+        </div>
     </>
     )
 }
