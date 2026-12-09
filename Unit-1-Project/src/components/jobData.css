@@ -1,5 +1,3 @@
-
-
 .jobGrid {
     display: grid;
     grid-template-columns: 1fr 1fr 1fr 1fr;
@@ -15,7 +13,6 @@
             border-color: red;
             border-style: dotted;
         }
-
 
 @media (max-width: 425px) {
     .jobGrid {
